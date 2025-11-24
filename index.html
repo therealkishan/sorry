@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For My Love 💗</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Cute fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #fdeff4;
+      --card-bg: #fff7fb;
+      --pink: #ffb6d9;
+      --pink-dark: #ff7fb2;
+      --text-main: #33313b;
+      --muted: #7d7585;
+      --accent-blue: #acc9ff;
+      --shadow-soft: 0 18px 40px rgba(0,0,0,0.08);
+      --radius-card: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #ffe6f4 0, var(--bg) 45%, #ffeef7 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+    }
+
+    .slide {
+      display: none;
+      background: var(--card-bg);
+      border-radius: var(--radius-card);
+      padding: 28px 22px 26px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      min-height: 430px;
+    }
+
+    .slide.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-header-eyebrow {
+      letter-spacing: 0.28em;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .slide-title-main {
+      text-align: center;
+      font-family: "Playfair Display", serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--pink-dark);
+      margin-bottom: 6px;
+    }
+
+    .slide-title-sub {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #222028;
+      margin-bottom: 16px;
+    }
+
+    .slide-body {
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--muted);
+      padding: 0 6px;
+    }
+
+    .slide-body strong {
+      color: #222028;
+    }
+
+    .highlight-link {
+      color: var(--pink-dark);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+      cursor: default;
+    }
+
+    .cute-img {
+      display: block;
+      width: 160px;
+      height: 160px;
+      margin: 26px auto 0;
+      object-fit: contain;
+    }
+
+    .nav {
+      max-width: 430px;
+      margin: 12px auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn {
+      flex: 1;
+      border-radius: 999px;
+      border: none;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease, opacity 0.12s ease;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .btn-pink {
+      background: linear-gradient(135deg, #ffc5e1, #ff9acb);
+      color: #3c2834;
+    }
+
+    .btn-blue {
+      background: #c9dbff;
+      color: #1f314a;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: default;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .btn:not(:disabled):active {
+      transform: translateY(1px) scale(0.99);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    /* Slide 1 - apology */
+    .label-soft {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #ffe1f0;
+      font-size: 11px;
+      margin-bottom: 4px;
+      color: #b14c7c;
+      gap: 6px;
+    }
+
+    .label-soft span {
+      font-size: 15px;
+    }
+
+    .sorry-big {
+      font-size: 34px;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-top: 4px;
+      margin-bottom: 14px;
+    }
+
+    /* Slide 2 - heart grid game */
+    .slide-2-title {
+      text-align: center;
+      color: var(--pink-dark);
+      font-weight: 600;
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+
+    .heart-card {
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: 0 16px 32px rgba(0,0,0,0.06);
+      padding: 22px 18px 20px;
+      margin: 0 auto;
+      max-width: 320px;
+    }
+
+    .heart-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .heart-cell {
+      border-radius: 14px;
+      border: 2px solid #ff93c0;
+      background: #fff6fc;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 28px;
+      transition: background 0.15s ease, transform 0.12s ease, box-shadow 0.12s ease;
+      box-shadow: 0 10px 18px rgba(0,0,0,0.04);
+    }
+
+    .heart-cell span {
+      pointer-events: none;
+    }
+
+    .heart-cell.x span {
+      color: #f592b0;
+    }
+
+    .heart-cell.heart {
+      background: linear-gradient(135deg, #ffc5e4, #ff96c2);
+      box-shadow: 0 12px 22px rgba(255, 121, 188, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .heart-cell.heart span {
+      color: #fff;
+      text-shadow: 0 2px 6px rgba(196,62,130,0.45);
+    }
+
+    .heart-hint {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .heart-hint strong {
+      color: var(--pink-dark);
+    }
+
+    /* Slide 3 - letter */
+    .letter-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 22px 18px;
+      box-shadow: 0 18px 32px rgba(0,0,0,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .letter-title-eyebrow {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .letter-title-main {
+      font-family: "Playfair Display", serif;
+      font-size: 22px;
+      color: var(--pink-dark);
+      margin-bottom: 6px;
+    }
+
+    .letter-to {
+      font-weight: 600;
+      color: #222028;
+      margin-bottom: 10px;
+    }
+
+    .letter-body {
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .letter-sign {
+      font-size: 13px;
+      font-weight: 600;
+      color: #222028;
+    }
+
+    .sticker-cat {
+      position: absolute;
+      right: -10px;
+      top: -4px;
+      width: 90px;
+      transform: rotate(4deg);
+    }
+
+    /* Slide 4 - thank you */
+    .thanks-main {
+      font-family: "Playfair Display", serif;
+      font-size: 28px;
+      text-align: center;
+      color: var(--pink-dark);
+      margin-bottom: 6px;
+    }
+
+    .thanks-sub {
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .thanks-body {
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .thanks-footer {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .thanks-footer span {
+      color: var(--pink-dark);
+      font-weight: 600;
+    }
+
+    .corner-hello {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      width: 80px;
+    }
+
+    @media (max-height: 640px) {
+      .slide {
+        min-height: 380px;
+        padding-top: 22px;
+        padding-bottom: 18px;
+      }
+      .cute-img {
+        margin-top: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <!-- SLIDE 1 -->
+  <section class="slide active" data-step="1">
+    <div class="slide-header-eyebrow">FOR MY</div>
+    <div class="slide-title-main" style="letter-spacing:0.35em;font-size:18px;margin-bottom:24px;">
+      K U C H U P U C H U ✧
+    </div>
+
+    <div style="text-align:center;">
+      <div class="label-soft">
+        <span>✨</span>
+        <span>really</span>
+      </div>
+      <div style="font-family:'Playfair Display',serif;font-size:26px;color:#f09abb;">I am</div>
+      <div class="sorry-big">SORRY</div>
+    </div>
+
+    <p class="slide-body">
+      I made this little page just for you, for the moments when you feel mad or upset.
+      Take a slow breath, read gently, and check
+      <span class="highlight-link">what I made for you</span> 💗
+    </p>
+
+    <img
+      class="cute-img"
+      src="https://media.tenor.com/P7WgAbOY-WcAAAAi/cute-kitty.gif"
+      alt="Cute character holding pen"
+    />
+  </section>
+
+  <!-- SLIDE 2 - HEART GAME -->
+  <section class="slide" data-step="2">
+    <div class="slide-2-title">Fill the hearts to continue 💘</div>
+
+    <div class="heart-card">
+      <div class="heart-grid" id="heartGrid"></div>
+      <p class="heart-hint">
+        Tap the boxes until they all become <strong>hearts</strong>.<br/>
+        When the grid is full of love, we can go on.
+      </p>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 - LETTER -->
+  <section class="slide" data-step="3">
+    <div class="letter-card">
+      <div class="letter-title-eyebrow">A LETTER</div>
+      <div class="letter-title-main">FOR YOU ✧</div>
+      <div class="letter-to">My dearest love,</div>
+
+      <p class="letter-body">
+        I’m really sorry for the moments I hurt you.
+        You mean the world to me, and I never want to be the reason
+        your smile disappears. I’m learning, I’m growing, and
+        I’m trying my best for us. 💌
+      </p>
+
+      <div class="letter-sign">
+        With all my love — <span>your forever person</span> 💖
+      </div>
+
+      <img
+        class="sticker-cat"
+        src="https://media.tenor.com/Hw7f-5F6hW0AAAAi/cute-cat.gif"
+        alt="cute cat"
+      />
+    </div>
+  </section>
+
+  <!-- SLIDE 4 - THANK YOU -->
+  <section class="slide" data-step="4">
+    <div class="slide-header-eyebrow">FOR MY LOVE ✧</div>
+
+    <div class="thanks-main">Thank You</div>
+    <div class="thanks-sub">FOR BEING MINE 💞</div>
+
+    <p class="thanks-body">
+      I hope this tiny corner of the internet made you smile, even just a little.
+      You are my favorite part of every day, and I’m so grateful that I get to call you mine.
+    </p>
+
+    <div class="thanks-footer">
+      made with <span>love</span> and sparkles — forever yours 🌙
+    </div>
+
+    <img
+      class="corner-hello"
+      src="https://media.tenor.com/6wQ0CkCqqZIAAAAi/hello-kitty-cute.gif"
+      alt="thank you kitty"
+    />
+  </section>
+
+  <!-- NAV BUTTONS -->
+  <div class="nav">
+    <button class="btn btn-blue" id="backBtn" disabled>
+      ← Back
+    </button>
+    <button class="btn btn-pink" id="nextBtn">
+      Next →
+    </button>
+  </div>
+</div>
+
+<script>
+  // Slides navigation
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const backBtn = document.getElementById("backBtn");
+  const nextBtn = document.getElementById("nextBtn");
+
+  let currentSlide = 0;
+  let heartsCompleted = false;
+
+  function updateSlides() {
+    slides.forEach((s, idx) => {
+      s.classList.toggle("active", idx === currentSlide);
+    });
+
+    backBtn.disabled = currentSlide === 0;
+
+    // lock Next on heart game slide until done
+    const step = currentSlide + 1;
+    if (step === 2 && !heartsCompleted) {
+      nextBtn.disabled = true;
+    } else {
+      nextBtn.disabled = false;
+    }
+
+    if (step === slides.length) {
+      nextBtn.textContent = "Again 💗";
+    } else {
+      nextBtn.textContent = "Next →";
+    }
+  }
+
+  backBtn.addEventListener("click", () => {
+    if (currentSlide > 0) {
+      currentSlide--;
+      updateSlides();
+    }
+  });
+
+  nextBtn.addEventListener("click", () => {
+    if (currentSlide === slides.length - 1) {
+      currentSlide = 0; // restart
+    } else {
+      currentSlide++;
+    }
+    updateSlides();
+  });
+
+  // Heart grid game
+  const heartGrid = document.getElementById("heartGrid");
+  if (heartGrid) {
+    for (let i = 0; i < 9; i++) {
+      const cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "heart-cell x";
+      cell.innerHTML = "<span>✖</span>";
+      cell.addEventListener("click", () => {
+        // toggle X ↔ heart
+        if (cell.classList.contains("heart")) {
+          cell.classList.remove("heart");
+          cell.classList.add("x");
+          cell.innerHTML = "<span>✖</span>";
+        } else {
+          cell.classList.remove("x");
+          cell.classList.add("heart");
+          cell.innerHTML = "<span>❤</span>";
+        }
+        checkHearts();
+      });
+      heartGrid.appendChild(cell);
+    }
+
+    function checkHearts() {
+      const cells = Array.from(document.querySelectorAll(".heart-cell"));
+      heartsCompleted = cells.every(c => c.classList.contains("heart"));
+      if (heartsCompleted && currentSlide === 1) {
+        updateSlides(); // enable Next
+      }
+    }
+  }
+</script>
+
+</body>
+</html>
